@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/.claude/mcp/run.mjs",
+        "@modelcontextprotocol/server-memory@2"
+      ],
+      "env": {
+        "MEMORY_FILE_PATH": "memory/knowledge-graph.jsonl"
+      }
+    },
+    "sequential-thinking": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/.claude/mcp/run.mjs",
+        "@modelcontextprotocol/server-sequential-thinking@2"
+      ]
+    }
+  }
+}
