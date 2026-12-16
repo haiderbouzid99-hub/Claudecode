@@ -9,6 +9,14 @@ The repo is public: no secrets or personal details here.
 - Wants short, direct answers and the work kept on GitHub.
 - No AI attribution anywhere: commits, pull requests, code, docs, app text.
 - Free / $0 options first.
+- Writes scientific code in Fortran and Python (also some Julia): reactive transport,
+  Kd / kinetic (EK) / Langmuir sorption, finite volume and finite element solvers, validation
+  against analytical solutions. Has claude.ai skills `ekkd-fvfe-reactive-transport-coder`
+  (model specifics) and `repkill` (project report writing).
+- Starting social media content (YouTube, Instagram, TikTok) and paid ads (2026-12-16).
+  Brand and audience not defined yet (`content/BRAND.md`).
+- claude.ai connectors in use (2026-12-16): Higgsfield (video/images, TikTok), Meta Ads,
+  Shopify, Supabase; also CoinGecko and Blockscout.
 
 ## Accounts
 

@@ -1,12 +1,35 @@
 # Resources: memory, traceability, skills, MCP servers
 
-Every repository below was checked to exist on 2026-12-15. Descriptions come from each
-project's own README. Before installing anything new, read its README and licence.
+Repositories in the first catalog were checked on 2026-12-15; the plugin, content, ads and
+coding sections were added on 2026-12-16 from the official marketplace file
+(`anthropics/claude-plugins-official`, 316 plugins) and project pages. Descriptions come from
+each project's own README or marketplace entry. Before installing anything new, read its
+README and licence; Anthropic does not verify third-party plugins.
+
+## Anthropic documentation used
+
+| Topic | Page |
+|---|---|
+| CLAUDE.md, imports, `.claude/rules/`, auto memory | https://code.claude.com/docs/en/memory |
+| Best practices (checks, hooks vs CLAUDE.md, context) | https://code.claude.com/docs/en/best-practices |
+| Reduce token usage | https://code.claude.com/docs/en/costs |
+| Skills in Claude Code | https://code.claude.com/docs/en/skills |
+| Skill authoring best practices | https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices |
+| `.claude` directory | https://code.claude.com/docs/en/claude-directory |
+| Language-server plugins (terminal only, not cloud) | https://code.claude.com/docs/en/plugins/code-intelligence |
+| Cloud environments and setup scripts | https://code.claude.com/docs/en/cloud-environments |
+| claude.ai memory and chat search | https://support.claude.com/en/articles/11817273 |
+| claude.ai instructions, projects, styles | https://support.claude.com/en/articles/10185728 |
+| claude.ai skills (upload ZIP, 200-character descriptions) | https://support.claude.com/en/articles/12512180 |
 
 ## Set up in this repo
 
 | What | Where | Does |
 |---|---|---|
+| Lessons log | `memory/LESSONS.md`, imported by `CLAUDE.md` | What worked / failed, with the rule each taught |
+| Work index | `memory/INDEX.md` (searched, not loaded) | Finished work, chats, artifacts and where they are |
+| Code rules | `.claude/rules/fortran.md`, `python.md` | Load only when Fortran / Python files are touched |
+| Content and ads | `.claude/skills/content-studio`, `ad-campaign`; `content/` | Playbooks plus brand, ideas, results log |
 | Memory files | `memory/`, imported by `CLAUDE.md` | State, knowledge and session log, loaded every session |
 | Knowledge graph | `.mcp.json` → `@modelcontextprotocol/server-memory` | Entities, relations, observations, saved to `memory/knowledge-graph.jsonl` |
 | Sequential thinking | `.mcp.json` → `@modelcontextprotocol/server-sequential-thinking` | Step-by-step reasoning tool for planning harder problems |
@@ -37,6 +60,44 @@ Install with `/plugin install <name>@claude-plugins-official`.
 | `commit-commands` | `/commit`, `/commit-push-pr` shortcuts |
 | `code-review`, `pr-review-toolkit`, `security-guidance` | Reviews before merging |
 | `context7` | Up-to-date library docs (needs network access to Context7) |
+| `remember` | Continuous memory: compresses conversations into daily logs (stores outside the repo; best on the PC) |
+| `skill-creator` | Create and test new skills |
+| `pyright-lsp` | Python type checking and go-to-definition (terminal sessions on the PC only; needs `pyright` installed) |
+| `serena` | Semantic code navigation through language servers |
+| `exa`, `tavily` | Web search and research tools |
+
+### For content and ads (official marketplace)
+
+| Plugin | Use it for |
+|---|---|
+| `postiz` | Schedule posts, upload media and read analytics on 28+ platforms incl. YouTube, TikTok, Instagram |
+| `canva` | Create, resize and brand-check Canva designs |
+| `hyperframes` | HeyGen's HTML-to-video: captions, voiceovers, animations |
+| `superdesign` | Marketing graphics and UI drafts on a canvas |
+| `adobe-for-creativity` | Image edits: background removal, vectorising, retouching |
+| `runway-api` | Video, image and audio generation through the Runway API |
+| `windsor-ai` | Marketing data from Google Ads, Meta and 300+ sources |
+| `spotify-ads-api` | Spotify ad campaigns |
+
+## Content and ads: skills and MCP servers
+
+| Source | Notes |
+|---|---|
+| Your claude.ai connectors | Higgsfield (video, images, TikTok), Meta Ads. Already connected; use them in claude.ai chats |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | MIT. Skills incl. `social-content`, `content-strategy`, `copywriting`, `ad-creative`, `marketing-psychology`. `npx skills add coreyhaines31/marketingskills --skill social-content` |
+| YouTube MCP servers (community) | Several wrap the YouTube Data and Analytics APIs (upload, analytics, comments); all need a Google Cloud OAuth client. Upload costs quota (10,000 units/day default). Pick one with recent releases and read its code first |
+| Instagram MCP servers (community) | Wrap the official Instagram Graph API for Business/Creator accounts (publish, comments, insights). Media must be at a public HTTPS URL. Avoid any that use the private API |
+
+## Coding tools (Fortran and Python)
+
+| Tool | Notes |
+|---|---|
+| [fpm](https://fpm.fortran-lang.org/) | Fortran package manager and build tool (`fpm build/run/test`) |
+| [fortls](https://fortls.fortran-lang.org/) | Fortran language server, `pip install fortls` (editor on the PC) |
+| fprettify / findent | Fortran formatters |
+| test-drive | Unit testing for Fortran under fpm |
+| uv, ruff, pytest | Python environment, lint/format, tests |
+| [trailofbits/skills](https://github.com/trailofbits/skills) `modern-python` | Skill that steers Claude to uv / ruff / ty |
 
 ## Memory: other options
 

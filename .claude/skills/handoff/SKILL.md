@@ -18,6 +18,9 @@ The next session starts with an empty head and a fresh clone. Leave it everythin
    ```
 3. **Knowledge** — anything durable you learned goes to `memory/KNOWLEDGE.md` or the
    knowledge graph (see the `memory` skill). Remove facts that turned out wrong.
+   **Lessons** — what worked or failed this session, one line each in `memory/LESSONS.md`
+   (edit an old line instead of contradicting it). **Index** — one line per finished task
+   in `memory/INDEX.md` saying where the result lives.
 4. **Decisions** — a decision that is hard to reverse gets a file (use `decision-log`).
 5. **Changelog** — one line under "Unreleased" in `CHANGELOG.md` per change the user would notice.
 6. **Commit and push** — stage the work, the memory files and `.trace/`:
