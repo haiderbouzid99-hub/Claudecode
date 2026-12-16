@@ -1,0 +1,25 @@
+# Same line endings on Windows and Linux. Without this, files edited on Windows get CRLF,
+# shell scripts then fail in Linux cloud sessions ("bad interpreter: /bin/bash^M"), and
+# every line shows as changed in diffs.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+*.pdf binary
+*.zip binary
+*.mod binary
+*.o binary
+*.exe binary
